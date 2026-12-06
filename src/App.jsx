@@ -1,10 +1,18 @@
 import React, { useEffect, useState } from 'react';
-import { Canvas } from '@react-three/fiber';
-import { Environment, Float, Sparkles } from '@react-three/drei';
+import { Canvas, useFrame } from '@react-three/fiber';
+import { useRef } from 'react';
+import { Float, Sparkles } from '@react-three/drei';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 
 function WeddingRings() {
+  const ringsRef = useRef(null);
+  useFrame((_, delta) => {
+    if (ringsRef.current) {
+      ringsRef.current.rotation.y += delta * 0.42;
+      ringsRef.current.rotation.z += delta * 0.08;
+    }
+  });
   const gold = new THREE.MeshStandardMaterial({
     color: '#d7ad62',
     metalness: 0.94,
@@ -18,7 +26,7 @@ function WeddingRings() {
 
   return (
     <Float speed={1.1} rotationIntensity={0.12} floatIntensity={0.2}>
-      <group rotation={[0.28, -0.25, -0.22]}>
+      <group ref={ringsRef} rotation={[0.28, -0.25, -0.22]}>
         <mesh rotation={[Math.PI / 2, 0, 0]} position={[-0.43, 0, 0]}>
           <torusGeometry args={[0.82, 0.105, 24, 120]} />
           <primitive object={gold} attach="material" />
@@ -49,7 +57,6 @@ function RingScene({ reducedMotion }) {
       <pointLight position={[-3, -2, 2]} intensity={2.2} color="#c58b3d" />
       <WeddingRings />
       {!reducedMotion && <Sparkles count={34} scale={4.4} size={2} speed={0.22} color="#f2d99c" />}
-      <Environment preset="studio" />
     </Canvas>
   );
 }
@@ -60,42 +67,10 @@ const openingLines = [
   { eyebrow: 'E SE O NOSSO PARA SEMPRE COMEÇASSE AGORA?', text: 'Tenho uma pergunta para fazer.' },
 ];
 
-function PetalShower({ burst = false }) {
-  const petals = Array.from({ length: burst ? 76 : 34 }, (_, index) => ({
-    id: index,
-    left: Math.random() * 100,
-    delay: Math.random() * (burst ? 0.8 : 2.4),
-    duration: 4.5 + Math.random() * 4.5,
-    drift: (Math.random() - 0.5) * 190,
-    rotate: Math.random() * 720 - 360,
-    size: 7 + Math.random() * 9,
-  }));
-
-  return (
-    <div className={`petal-layer ${burst ? 'petal-layer--burst' : ''}`} aria-hidden="true">
-      {petals.map((petal) => (
-        <span
-          className="petal"
-          key={petal.id}
-          style={{
-            '--left': `${petal.left}%`,
-            '--delay': `${petal.delay}s`,
-            '--duration': `${petal.duration}s`,
-            '--drift': `${petal.drift}px`,
-            '--rotate': `${petal.rotate}deg`,
-            '--size': `${petal.size}px`,
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
 export default function App() {
   const reducedMotion = useReducedMotion();
   const [line, setLine] = useState(0);
   const [accepted, setAccepted] = useState(false);
-  const [celebration, setCelebration] = useState(0);
 
   useEffect(() => {
     if (accepted || line >= openingLines.length - 1) return undefined;
@@ -105,7 +80,6 @@ export default function App() {
 
   const accept = () => {
     setAccepted(true);
-    setCelebration((count) => count + 1);
   };
 
   const restart = () => {
@@ -118,12 +92,7 @@ export default function App() {
     <main className="experience">
       <div className="ambient ambient--one" />
       <div className="ambient ambient--two" />
-      <PetalShower key={`petals-${celebration}`} burst={celebration > 0} />
 
-      <header className="topbar">
-        <span className="topbar-mark">M<span>♥</span>K</span>
-        <span className="topbar-caption">UM PEDACINHO DA NOSSA HISTÓRIA</span>
-      </header>
 
       <section className="proposal-layout" aria-live="polite">
         <div className="ring-stage">
@@ -189,11 +158,6 @@ export default function App() {
         </div>
       </section>
 
-      <footer className="footer">
-        <span>FEITO COM AMOR, PARA VOCÊ</span>
-        <span className="footer-heart">♥</span>
-        <span>15 · 12 · 2026</span>
-      </footer>
     </main>
   );
 }
