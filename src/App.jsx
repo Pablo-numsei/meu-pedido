@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Environment, Float, Sparkles } from '@react-three/drei';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
