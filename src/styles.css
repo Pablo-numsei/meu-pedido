@@ -84,7 +84,7 @@ h2 { margin: 0 0 24px; font-size: clamp(48px, 5.7vw, 76px); line-height: .98; co
   90% { opacity: .8; }
   100% { opacity: 0; transform: translate3d(var(--drift), 110vh, 0) rotate(var(--rotate)); }
 }
-.petal-layer--burst .petal { animation-duration: 3.4s; }
+.petal-layer--burst .petal { animation-duration: 3.4s; animation-iteration-count: 1; }
 
 @media (max-width: 760px) {
   .experience { min-height: 100svh; padding: 20px 22px 17px; }
