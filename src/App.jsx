@@ -9,41 +9,83 @@ function WeddingRings() {
   const ringsRef = useRef(null);
   useFrame((_, delta) => {
     if (ringsRef.current) {
-      ringsRef.current.rotation.y += delta * 0.42;
-      ringsRef.current.rotation.z += delta * 0.08;
+      ringsRef.current.rotation.y += delta * 0.34;
+      ringsRef.current.rotation.z += delta * 0.035;
     }
   });
-  const gold = new THREE.MeshStandardMaterial({
-    color: '#d7ad62',
-    metalness: 0.94,
-    roughness: 0.19,
+
+  const yellowGold = new THREE.MeshStandardMaterial({
+    color: '#d9ad62',
+    metalness: 1,
+    roughness: 0.14,
   });
-  const lightGold = new THREE.MeshStandardMaterial({
-    color: '#f3d99a',
-    metalness: 0.98,
-    roughness: 0.13,
+  const champagneGold = new THREE.MeshStandardMaterial({
+    color: '#f5dfad',
+    metalness: 1,
+    roughness: 0.11,
+  });
+  const diamond = new THREE.MeshPhysicalMaterial({
+    color: '#ffffff',
+    metalness: 0.05,
+    roughness: 0.025,
+    transmission: 0.18,
+    thickness: 0.7,
+    clearcoat: 1,
+    clearcoatRoughness: 0.02,
+  });
+  const darkGold = new THREE.MeshStandardMaterial({
+    color: '#9c7136',
+    metalness: 0.95,
+    roughness: 0.2,
   });
 
   return (
-    <Float speed={1.1} rotationIntensity={0.12} floatIntensity={0.2}>
-      <group ref={ringsRef} rotation={[0.28, -0.25, -0.22]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]} position={[-0.43, 0, 0]}>
-          <torusGeometry args={[0.82, 0.105, 24, 120]} />
-          <primitive object={gold} attach="material" />
-        </mesh>
-        <mesh rotation={[Math.PI / 2, 0, 0]} position={[0.43, 0.04, 0.1]}>
-          <torusGeometry args={[0.82, 0.105, 24, 120]} />
-          <primitive object={lightGold} attach="material" />
-        </mesh>
-        <mesh position={[-0.43, 0.83, 0]}>
-          <octahedronGeometry args={[0.13, 0]} />
-          <meshStandardMaterial color="#fff0c4" metalness={0.5} roughness={0.08} />
-        </mesh>
+    <Float speed={0.8} rotationIntensity={0.08} floatIntensity={0.16}>
+      <group ref={ringsRef} rotation={[0.22, -0.28, -0.16]}>
+        {/* Aliança clássica em ouro amarelo, com acabamento polido */}
+        <group position={[-0.42, 0, 0]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.72, 0.145, 32, 180]} />
+            <primitive object={yellowGold} attach="material" />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.72, 0.151, 8, 180]} />
+            <meshStandardMaterial color="#ffe6ad" metalness={1} roughness={0.09} />
+          </mesh>
+          <mesh position={[0, 0.84, 0.02]} rotation={[0, 0, Math.PI / 4]}>
+            <octahedronGeometry args={[0.155, 1]} />
+            <primitive object={diamond} attach="material" />
+          </mesh>
+          {[0, 1, 2, 3].map((n) => (
+            <mesh
+              key={n}
+              position={[
+                Math.cos((n * Math.PI) / 2) * 0.105,
+                0.82,
+                0.02 + Math.sin((n * Math.PI) / 2) * 0.105,
+              ]}
+            >
+              <sphereGeometry args={[0.027, 12, 12]} />
+              <primitive object={yellowGold} attach="material" />
+            </mesh>
+          ))}
+        </group>
+
+        {/* Aliança lisa em ouro champagne, ligeiramente à frente */}
+        <group position={[0.43, -0.04, 0.12]} rotation={[0.02, 0, 0.12]}>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.72, 0.145, 32, 180]} />
+            <primitive object={champagneGold} attach="material" />
+          </mesh>
+          <mesh rotation={[Math.PI / 2, 0, 0]}>
+            <torusGeometry args={[0.72, 0.018, 12, 180]} />
+            <primitive object={darkGold} attach="material" />
+          </mesh>
+        </group>
       </group>
     </Float>
   );
 }
-
 function RingScene({ reducedMotion }) {
   return (
     <Canvas
@@ -85,7 +127,6 @@ export default function App() {
   const restart = () => {
     setAccepted(false);
     setLine(0);
-    setCelebration((count) => count + 1);
   };
 
   return (
