@@ -118,7 +118,7 @@ export default function App() {
     <main className="experience">
       <div className="ambient ambient--one" />
       <div className="ambient ambient--two" />
-      <PetalShower key={`opening-${celebration}`} />
+      <PetalShower key={`petals-${celebration}`} burst={celebration > 0} />
 
       <header className="topbar">
         <span className="topbar-mark">M<span>♥</span>K</span>
@@ -134,7 +134,7 @@ export default function App() {
 
         <div className="message-stage">
           <AnimatePresence mode="wait">
-            {!accepted ? (
+            {!accepted ? (line < 3 ? (
               <motion.div
                 className="message-content"
                 key={line}
@@ -155,7 +155,7 @@ export default function App() {
                   </button>
                 )}
               </motion.div>
-            ) : (
+            ) : null) : (
               <motion.div
                 className="message-content accepted-content"
                 key="accepted"
