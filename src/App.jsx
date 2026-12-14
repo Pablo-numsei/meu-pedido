@@ -35,11 +35,13 @@ function WeddingRings() {
   });
 
   const goldMaterial = new THREE.MeshPhysicalMaterial({
-    color: '#e8ad32',
-    metalness: 1,
-    roughness: 0.16,
+    color: '#FFD700',
+    metalness: 0.78,
+    roughness: 0.2,
+    emissive: '#8A5A00',
+    emissiveIntensity: 0.16,
     clearcoat: 1,
-    clearcoatRoughness: 0.12,
+    clearcoatRoughness: 0.1,
   });
 
   return (
@@ -70,9 +72,9 @@ function RingScene({ reducedMotion }) {
       gl={{ alpha: true, antialias: true }}
       fallback={<div className="ring-fallback" aria-hidden="true">∞</div>}
     >
-      <ambientLight intensity={1.1} />
-      <directionalLight position={[3, 4, 5]} intensity={3.2} color="#fff0cf" />
-      <pointLight position={[-3, -2, 2]} intensity={2.2} color="#c58b3d" />
+      <ambientLight intensity={1.5} />
+      <directionalLight position={[3, 4, 5]} intensity={4.2} color="#fff4c2" />
+      <pointLight position={[-3, -2, 2]} intensity={3} color="#ffd45c" />
       <WeddingRings />
       {!reducedMotion && <Sparkles count={34} scale={4.4} size={2} speed={0.22} color="#f2d99c" />}
     </Canvas>
