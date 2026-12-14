@@ -2,15 +2,8 @@ import React from 'react';
 import WeddingRingsScene from './WeddingRingsScene';
 
 export default function RingSceneView({ stage, reducedMotion }) {
-  if (reducedMotion) {
-    return (
-      <div className="ring-fallback ring-fallback--static" aria-hidden="true">
-        <span />
-        <span />
-      </div>
-    );
-  }
-
+  // A preferência por movimento reduzido deve desativar apenas as animações.
+  // A geometria 3D continua sendo renderizada normalmente.
   return (
     <WeddingRingsScene
       stage={stage}
