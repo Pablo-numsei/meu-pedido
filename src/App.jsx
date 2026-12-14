@@ -97,7 +97,6 @@ export default function App() {
         <div className="ring-stage">
           <div className="ring-glow" />
           <RingSceneView stage={flow.stage} reducedMotion={Boolean(reducedMotion)} />
-          <span className="ring-caption">DUAS HISTÓRIAS, UM CAMINHO</span>
         </div>
 
         <div className="message-stage">
