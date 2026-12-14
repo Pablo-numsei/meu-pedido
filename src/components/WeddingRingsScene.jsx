@@ -189,7 +189,7 @@ function RingsModel({ stage, reducedMotion }) {
       <GoldBand
         geometry={geometry}
         roughnessMap={roughnessMap}
-        position={[0.31, -0.16, 0.04]}
+        position={[0.31, 0.32, 0.04]}
         rotation={[1.12, 0.18, 0.48]}
       />
     </group>
