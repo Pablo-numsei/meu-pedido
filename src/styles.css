@@ -167,3 +167,86 @@ h2 { margin: 0 0 27px; font-size: clamp(50px, 5.9vw, 80px); line-height: .96; co
 .ring-stage canvas {
   touch-action: none;
 }
+
+
+/* Wedding atmosphere: champagne backdrop with restrained black satin details. */
+.ring-stage {
+  isolation: isolate;
+  overflow: visible;
+  border-radius: 48% 48% 42% 42%;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(255, 252, 245, .98) 0%, rgba(239, 228, 211, .96) 48%, rgba(207, 188, 161, .72) 100%);
+  box-shadow:
+    inset 0 0 70px rgba(255, 255, 255, .52),
+    0 24px 65px rgba(0, 0, 0, .16);
+}
+.ring-stage::before,
+.ring-stage::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+}
+.ring-stage::before {
+  inset: 5.5%;
+  border: 1px solid rgba(27, 23, 20, .22);
+  border-radius: 48% 48% 42% 42%;
+  box-shadow: inset 0 0 0 7px rgba(255, 255, 255, .13);
+}
+.ring-stage::after {
+  width: 24%;
+  height: 115%;
+  right: -5%;
+  top: -8%;
+  border-right: 9px solid rgba(22, 20, 19, .075);
+  border-radius: 50%;
+  transform: rotate(13deg);
+  filter: blur(1px);
+}
+.ring-stage canvas {
+  z-index: 1;
+  touch-action: none;
+}
+.ring-glow {
+  z-index: 0;
+  background: radial-gradient(circle, rgba(255, 255, 255, .48), rgba(197, 167, 122, .16) 48%, transparent 73%);
+}
+.ring-caption {
+  color: rgba(28, 24, 20, .62);
+  text-shadow: 0 1px 5px rgba(255, 255, 255, .7);
+}
+
+@media (max-width: 760px) {
+  .experience {
+    padding: 14px 16px max(22px, env(safe-area-inset-bottom));
+  }
+  .proposal-layout {
+    grid-template-rows: minmax(230px, 35svh) auto;
+    gap: 5px;
+    padding-top: 5px;
+  }
+  .ring-stage {
+    width: min(94vw, 410px);
+    height: min(35svh, 310px);
+    min-height: 225px;
+    border-radius: 46% 46% 40% 40%;
+  }
+  .ring-stage::before { inset: 4%; }
+  .ring-caption { bottom: 2%; }
+  .message-content { min-height: 175px; }
+  .studio-bar {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    align-self: center;
+    margin: 10px auto 0;
+    width: min(100%, 350px);
+  }
+}
+@media (max-width: 380px) {
+  .ring-stage {
+    width: 96vw;
+    min-height: 205px;
+    height: 29svh;
+  }
+}
