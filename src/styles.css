@@ -161,3 +161,9 @@ h2 { margin: 0 0 27px; font-size: clamp(50px, 5.9vw, 80px); line-height: .96; co
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+
+/* Permite que OrbitControls receba gestos de arrastar e pinça na cena 3D. */
+.ring-stage canvas {
+  touch-action: none;
+}
