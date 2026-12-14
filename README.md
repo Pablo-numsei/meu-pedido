@@ -1,31 +1,52 @@
 # Meu Pedido
 
-Uma experiência romântica e responsiva feita em React, com alianças 3D, mensagens em sequência e uma chuva de pétalas de girassol.
-
-## Tecnologias
-- React + Vite
-- Three.js com React Three Fiber e Drei para as alianças 3D
-- Framer Motion para transições
-- CSS responsivo e suporte a `prefers-reduced-motion`
+Experiência de pedido de casamento feita com React, Vite, Three.js / React Three Fiber e Framer Motion. A interface combina narrativa em etapas, alianças 3D douradas e uma tela final após a resposta.
 
 ## Executar localmente
+
 ```bash
 npm install
 npm run dev
 ```
 
-## Gerar build
+Para gerar e visualizar a versão de produção:
+
 ```bash
 npm run build
 npm run preview
 ```
 
-## Decisões técnicas
-- **Front-end:** React organiza a experiência em componentes e estados; Vite mantém o ambiente de desenvolvimento simples e rápido.
-- **3D:** Three.js via React Three Fiber permite renderizar as alianças no próprio canvas, sem vídeo externo.
-- **Animações:** Framer Motion controla a entrada das mensagens. CSS anima as pétalas para manter o efeito leve.
-- **Persistência:** não há backend nem dados pessoais armazenados. A animação de pétalas acontece sempre que a página é aberta.
-- **Acessibilidade:** o layout considera telas pequenas e respeita a preferência do sistema por movimento reduzido.
+## Estrutura
+
+- `src/data/story.js`: textos da narrativa, encerramento e cálculo do tempo de leitura.
+- `src/hooks/useProposalFlow.js`: máquina de etapas, temporizador dinâmico, pausa e navegação.
+- `src/components/RingScene.jsx`: geometria, materiais, iluminação, parallax e coreografia 3D.
+- `src/components/StudioBar.jsx`: controles de desenvolvimento do Modo Ensaio.
+- `src/App.jsx`: composição das telas e transições.
+- `src/styles.css`: identidade visual, responsividade e movimento reduzido.
+
+## Modo Ensaio
+
+Ative com qualquer uma destas opções:
+
+- Adicione `?ensaio=true` ao endereço.
+- Adicione `?preview=1` ao endereço.
+- Pressione `Shift + E` para alternar o modo durante a execução.
+
+A barra permite saltar para Intro, Frase 1, Frase 2, Pergunta Final e Pós-resposta. Também permite pausar, retomar e reiniciar o temporizador.
 
 ## Personalização
-As frases estão no array `openingLines` em `src/App.jsx`. A data no rodapé também pode ser alterada nesse arquivo.
+
+- Altere as frases e os rótulos em `src/data/story.js`.
+- Ajuste a fórmula `getReadingDuration` no mesmo arquivo.
+- Ajuste a cor do ouro e a iluminação em `src/components/RingScene.jsx`.
+- Ajuste o perfil, as posições e as rotações das alianças no mesmo componente.
+- Ajuste a paleta e os pontos de quebra responsivos em `src/styles.css`.
+
+## Decisões técnicas
+
+- Não há backend nem coleta de dados pessoais.
+- O tempo de cada frase é calculado a partir da quantidade de palavras.
+- O usuário pode avançar manualmente; o temporizador continua automático.
+- A cena 3D é substituída por uma representação estática quando o sistema solicita movimento reduzido.
+- A cena usa fallback visual para ambientes sem suporte ao WebGL.
