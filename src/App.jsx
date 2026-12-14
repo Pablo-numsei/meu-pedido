@@ -5,83 +5,59 @@ import { Float, Sparkles } from '@react-three/drei';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import * as THREE from 'three';
 
+function createBandGeometry() {
+  const shape = new THREE.Shape();
+  shape.absarc(0, 0, 0.76, 0, Math.PI * 2, false);
+  const hole = new THREE.Path();
+  hole.absarc(0, 0, 0.56, 0, Math.PI * 2, true);
+  shape.holes.push(hole);
+
+  return new THREE.ExtrudeGeometry(shape, {
+    depth: 0.12,
+    bevelEnabled: true,
+    bevelSegments: 4,
+    steps: 1,
+    bevelSize: 0.025,
+    bevelThickness: 0.025,
+    curveSegments: 96,
+  });
+}
+
 function WeddingRings() {
   const ringsRef = useRef(null);
+  const bandGeometry = React.useMemo(() => createBandGeometry(), []);
+
   useFrame((_, delta) => {
     if (ringsRef.current) {
-      ringsRef.current.rotation.y += delta * 0.34;
-      ringsRef.current.rotation.z += delta * 0.035;
+      ringsRef.current.rotation.y += delta * 0.22;
+      ringsRef.current.rotation.z += delta * 0.018;
     }
   });
 
-  const yellowGold = new THREE.MeshStandardMaterial({
-    color: '#d9ad62',
+  const goldMaterial = new THREE.MeshPhysicalMaterial({
+    color: '#e8ad32',
     metalness: 1,
-    roughness: 0.14,
-  });
-  const champagneGold = new THREE.MeshStandardMaterial({
-    color: '#f5dfad',
-    metalness: 1,
-    roughness: 0.11,
-  });
-  const diamond = new THREE.MeshPhysicalMaterial({
-    color: '#ffffff',
-    metalness: 0.05,
-    roughness: 0.025,
-    transmission: 0.18,
-    thickness: 0.7,
+    roughness: 0.16,
     clearcoat: 1,
-    clearcoatRoughness: 0.02,
-  });
-  const darkGold = new THREE.MeshStandardMaterial({
-    color: '#9c7136',
-    metalness: 0.95,
-    roughness: 0.2,
+    clearcoatRoughness: 0.12,
   });
 
   return (
-    <Float speed={0.8} rotationIntensity={0.08} floatIntensity={0.16}>
-      <group ref={ringsRef} rotation={[0.22, -0.28, -0.16]}>
-        {/* Aliança clássica em ouro amarelo, com acabamento polido */}
-        <group position={[-0.42, 0, 0]}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.72, 0.145, 32, 180]} />
-            <primitive object={yellowGold} attach="material" />
-          </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.72, 0.151, 8, 180]} />
-            <meshStandardMaterial color="#ffe6ad" metalness={1} roughness={0.09} />
-          </mesh>
-          <mesh position={[0, 0.84, 0.02]} rotation={[0, 0, Math.PI / 4]}>
-            <octahedronGeometry args={[0.155, 1]} />
-            <primitive object={diamond} attach="material" />
-          </mesh>
-          {[0, 1, 2, 3].map((n) => (
-            <mesh
-              key={n}
-              position={[
-                Math.cos((n * Math.PI) / 2) * 0.105,
-                0.82,
-                0.02 + Math.sin((n * Math.PI) / 2) * 0.105,
-              ]}
-            >
-              <sphereGeometry args={[0.027, 12, 12]} />
-              <primitive object={yellowGold} attach="material" />
-            </mesh>
-          ))}
-        </group>
-
-        {/* Aliança lisa em ouro champagne, ligeiramente à frente */}
-        <group position={[0.43, -0.04, 0.12]} rotation={[0.02, 0, 0.12]}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.72, 0.145, 32, 180]} />
-            <primitive object={champagneGold} attach="material" />
-          </mesh>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <torusGeometry args={[0.72, 0.018, 12, 180]} />
-            <primitive object={darkGold} attach="material" />
-          </mesh>
-        </group>
+    <Float speed={0.65} rotationIntensity={0.045} floatIntensity={0.12}>
+      <group ref={ringsRef} rotation={[0.18, -0.2, -0.12]}>
+        {/* Duas alianças largas e lisas, cruzadas como na referência. */}
+        <mesh
+          geometry={bandGeometry}
+          material={goldMaterial}
+          position={[-0.34, -0.2, 0]}
+          rotation={[0.92, -0.18, -0.48]}
+        />
+        <mesh
+          geometry={bandGeometry}
+          material={goldMaterial}
+          position={[0.3, 0.22, 0.2]}
+          rotation={[0.92, 0.18, 0.62]}
+        />
       </group>
     </Float>
   );
