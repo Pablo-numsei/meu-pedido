@@ -9,7 +9,7 @@ function createBandGeometry() {
     [0.615, -0.105], [0.735, -0.105], [0.765, -0.082],
     [0.78, -0.045], [0.78, 0.045], [0.765, 0.082],
     [0.735, 0.105], [0.615, 0.105], [0.595, 0.075],
-    [0.595, -0.075],
+    [0.595, -0.075], [0.615, -0.105],
   ].map(([radius, height]) => new THREE.Vector2(radius, height));
 
   return new THREE.LatheGeometry(profile, 128);
