@@ -250,3 +250,46 @@ h2 { margin: 0 0 27px; font-size: clamp(50px, 5.9vw, 80px); line-height: .96; co
     height: 29svh;
   }
 }
+
+
+/* Keep the story copy visually separate from the rings on narrow screens. */
+@media (max-width: 760px) {
+  .proposal-layout {
+    grid-template-rows: minmax(220px, 32svh) auto;
+    align-content: start;
+    row-gap: clamp(24px, 4.5svh, 38px);
+    padding-top: 12px;
+    padding-bottom: 28px;
+  }
+  .ring-stage {
+    height: min(32svh, 290px);
+    min-height: 220px;
+  }
+  .message-stage {
+    margin-top: 0;
+    padding-inline: 4px;
+  }
+  .message-content {
+    min-height: 160px;
+  }
+  .eyebrow {
+    margin-bottom: 12px;
+  }
+  .message-content h1 {
+    max-width: 560px;
+    text-wrap: balance;
+  }
+}
+@media (max-width: 380px) {
+  .proposal-layout {
+    grid-template-rows: minmax(205px, 29svh) auto;
+    row-gap: 26px;
+  }
+  .ring-stage {
+    min-height: 205px;
+    height: 29svh;
+  }
+  .message-content {
+    min-height: 150px;
+  }
+}
