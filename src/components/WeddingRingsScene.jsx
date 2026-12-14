@@ -74,7 +74,7 @@ function createPolishRoughnessMap() {
 
 function StudioEnvironment() {
   return (
-    <Environment resolution={256}>
+    <Environment resolution={128}>
       <Lightformer
         form="rect"
         intensity={4.5}
@@ -200,7 +200,7 @@ export default function WeddingRingsScene({ stage = 0, reducedMotion = false }) 
   return (
     <Canvas
       shadows
-      dpr={[1, 1.5]}
+      dpr={[1, 1.25]}
       camera={{ position: [0, 0.15, 4.5], fov: 38, near: 0.1, far: 100 }}
       gl={{
         alpha: true,
@@ -252,18 +252,24 @@ export default function WeddingRingsScene({ stage = 0, reducedMotion = false }) 
         scale={5.5}
         blur={2}
         far={2.5}
-        resolution={512}
+        resolution={256}
         color="#000000"
       />
 
       <OrbitControls
         enablePan={false}
+        enableZoom
+        enableRotate
         enableDamping
-        dampingFactor={0.06}
-        minDistance={3}
-        maxDistance={7}
+        dampingFactor={0.075}
+        zoomSpeed={0.65}
+        rotateSpeed={0.7}
+        minDistance={3.1}
+        maxDistance={6.5}
         minPolarAngle={0.55}
         maxPolarAngle={Math.PI / 1.85}
+        autoRotate={!reducedMotion}
+        autoRotateSpeed={0.45}
         makeDefault
       />
 
@@ -271,7 +277,7 @@ export default function WeddingRingsScene({ stage = 0, reducedMotion = false }) 
         <Bloom
           luminanceThreshold={1.1}
           mipmapBlur
-          intensity={0.4}
+          intensity={0.28}
         />
       </EffectComposer>
     </Canvas>
